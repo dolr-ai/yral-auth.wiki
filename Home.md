@@ -127,3 +127,5 @@ The following claims are provided in the JWT Token from token grant flow:
 }
 ```
 
+The returned delegated identity is valid for 7 days. The refresh token is valid for 30 days.
+
