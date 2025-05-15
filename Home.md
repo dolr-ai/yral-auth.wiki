@@ -107,7 +107,7 @@ A JWK endpoint is not directly exposed, the following **EdDSA** PEM key can be u
 ```
 -----BEGIN PUBLIC KEY-----
 MCowBQYDK2VwAyEA04mJta0mU/O+rAVAjNzJxEWp+U8GKksjEI+vbepDfsQ=
------END PUBLIC KEY----
+-----END PUBLIC KEY-----
 ```
 
 ### Token Claims
