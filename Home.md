@@ -34,7 +34,7 @@ https://github.com/yral-dapp/download-upload-service/blob/main/src/identity.ts#L
 
 ## Endpoints
 
-Base: `https://yral-auth-v2.fly.dev/`
+Base: `https://auth.yral.com/`
 
 Token Endpoint: `/oauth/token`
 
