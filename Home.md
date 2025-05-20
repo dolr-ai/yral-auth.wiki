@@ -145,6 +145,7 @@ It is a JWT with the following claims:
     "ext_is_anonymous": false, // Whether this identity anonymous or not
     "ext_delegated_identity": {/*DelegatedIdentityWire*/}
 }
+```
 
 The returned delegated identity is valid for 7 days. The refresh token is valid for 30 days.
 
