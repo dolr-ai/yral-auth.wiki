@@ -40,6 +40,8 @@ Token Endpoint: `/oauth/token`
 
 Authorization Endpoint: `/oauth/auth`
 
+JWKs Endpoint: `/.well-known/jwks.json`
+
 [**RFC 8414** (Authorization Server Metadata)](https://datatracker.ietf.org/doc/html/rfc8414) is **not** supported
 
 ## Supported Flows
@@ -102,17 +104,18 @@ const msg = new Messsage()
 
 ### Token Verification
 
-A JWK endpoint is not directly exposed, the following **EdDSA** PEM key can be used to verify JWT tokens returned from Toke Grant Flows:
+A JWK endpoint is exposed, but the following **ES256** PKCS8 PEM key can be used to verify the JWT tokens returned from Token Grant Flows:
 
 ```
 -----BEGIN PUBLIC KEY-----
-MCowBQYDK2VwAyEA04mJta0mU/O+rAVAjNzJxEWp+U8GKksjEI+vbepDfsQ=
+MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEoqN3/0RNfrnrnYGxKBgy/qHnmITr
++6ucjxStx7tjA30QJZlWzo0atxmY8y9dUR+eKQI0SnbQds4xLEU8+JGm8Q==
 -----END PUBLIC KEY-----
 ```
 
-### Token Claims
+### Access Token Claims
 
-The following claims are provided in the JWT Token from token grant flow:
+The following claims are provided in the JWT Access Token from token grant flow:
 
 ```jsonc
 {
@@ -123,9 +126,25 @@ The following claims are provided in the JWT Token from token grant flow:
     "sub": "/* Principal Of the Identity*/",
     "nonce": "xyz131231", // Optionally set if client set a nonce during authorization code flow
     "ext_is_anonymous": false, // Whether this identity anonymous or not
-    "ext_delegated_identity": {/*DelegatedIdentityWire*/}
 }
 ```
+### "id_token"
+
+The token grant flow also returns an ID Token in the response in the "id_token" field
+See: https://auth0.com/blog/id-token-access-token-what-is-the-difference/
+It is a JWT with the following claims:
+
+```jsonc
+    {
+    "aud": "/*Client ID*/",
+    "exp": 11414321413, // Expiry in Epoch seconds, usually 7 days after "iat"
+    "iat": 11413332113, // Issued At time in Epoch Seconds
+    "iss": "/*Issuer host*/", // usually "yral-auth-v2.fly.dev"
+    "sub": "/* Principal Of the Identity*/",
+    "nonce": "xyz131231", // Optionally set if client set a nonce during authorization code flow
+    "ext_is_anonymous": false, // Whether this identity anonymous or not
+    "ext_delegated_identity": {/*DelegatedIdentityWire*/}
+}
 
 The returned delegated identity is valid for 7 days. The refresh token is valid for 30 days.
 
