@@ -104,7 +104,7 @@ const msg = new Messsage()
 
 ### Token Verification
 
-A JWK endpoint is exposed, but the following **ES256** PKCS8 PEM key can be used to verify the JWT tokens returned from Token Grant Flows:
+A JWK endpoint is exposed, but the following **ES256** PKCS8 PEM key can also be used to verify the JWT tokens returned from Token Grant Flows:
 
 ```
 -----BEGIN PUBLIC KEY-----
@@ -130,8 +130,8 @@ The following claims are provided in the JWT Access Token from token grant flow:
 ```
 ### "id_token"
 
-The token grant flow also returns an ID Token in the response in the "id_token" field
-See: https://auth0.com/blog/id-token-access-token-what-is-the-difference/
+The token grant flow also returns an ID Token in the response in the "id_token" field  
+See: https://auth0.com/blog/id-token-access-token-what-is-the-difference/  
 It is a JWT with the following claims:
 
 ```jsonc
