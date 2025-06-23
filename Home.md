@@ -80,6 +80,8 @@ Note: Web Clients **MUST** pass `client_secret`
 
 Note: Mobile/Native clients needn't pass `client_secret`
 
+Note: Backend Services get a persistent identity. Meaning, they will get the same identity everytime
+
 
 ## Extensions
 
