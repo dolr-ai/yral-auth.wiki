@@ -160,4 +160,76 @@ Currently supported providers are:
 ```
 provider=google
 provider=apple
+provider=phone
+```
+
+## Phone Authentication
+
+Phone authentication flow would provide id token and the rest of the flow remains similar to oauth process.
+
+
+### Endpoints
+```
+POST /phone_auth_login
+
+REQ Body JSON:
+
+{
+  "auth_client_query": {
+    "response_type": "code",
+    "client_id": "4ec00561-91bb-4e60-9743-8bed684145ba",
+    "redirect_uri": "https://yral.com/auth/google_redirect",
+    "state": "test-state-123",
+    "code_challenge": "E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM",
+    "code_challenge_method": "S256"
+  },
+  "phone_number": "91xxxxxxxxx"
+}
+
+Res:
+ Success:
+  Null
+
+ Error:
+
+{
+  "error": {
+    "<error-kind>": "<error-descriotion>"
+  },
+  "error_description": "<error-description>"
+}
+
+```
+
+```
+POST /verify_phone_auth
+
+Req Body:
+
+{
+  "verify_request": {
+    "phone_number": "91xxxxxxxxx",
+    "code": "xxxxxx",
+    "client_state": "test-state-123"
+  }
+}
+
+
+Res Body:
+
+ Sucess:
+
+ 
+  ["id-token-code", "<client-redirect-uri-along-with-id-token-code>"]
+
+
+ Error:
+
+{
+  "error": {
+    "<error-kind>": "<error-descriotion>"
+  },
+  "error_description": "<error-description>"
+}
+
 ```
