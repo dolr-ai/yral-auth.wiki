@@ -187,6 +187,9 @@ REQ Body JSON:
 }
 
 Res:
+ Cookies:
+   - otp-token
+   - auth-client-query
  Success:
   Null
 
