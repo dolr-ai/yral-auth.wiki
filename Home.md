@@ -207,6 +207,10 @@ Res:
 ```
 POST /verify_phone_auth
 
+Cookies:
+   - otp-token
+   - auth-client-query
+
 Req Body:
 
 {
