@@ -181,7 +181,8 @@ REQ Body JSON:
     "redirect_uri": "https://yral.com/auth/google_redirect",
     "state": "test-state-123",
     "code_challenge": "E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM",
-    "code_challenge_method": "S256"
+    "code_challenge_method": "S256",
+    "login_hint": LoginHint //optional
   },
   "phone_number": "91xxxxxxxxx"
 }
