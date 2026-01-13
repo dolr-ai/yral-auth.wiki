@@ -197,9 +197,7 @@ Res:
  Error:
 
 {
-  "error": {
-    "<error-kind>": "<error-descriotion>"
-  },
+  "error": "<error_variant>"
   "error_description": "<error-description>"
 }
 
@@ -234,9 +232,7 @@ Res Body:
  Error:
 
 {
-  "error": {
-    "<error-kind>": "<error-descriotion>"
-  },
+  "error": "<error_variant>"
   "error_description": "<error-description>"
 }
 
